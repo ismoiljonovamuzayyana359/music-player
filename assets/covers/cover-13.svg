@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff512f"/>
+      <stop offset="55%" stop-color="#dd2476"/>
+      <stop offset="100%" stop-color="#1d0d16"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#bg)"/>
+  <rect width="500" height="500" fill="rgba(10,12,18,0.2)"/>
+  
+      <path d="M120 420 L120 210 Q250 70 380 210 L380 420 Z" fill="rgba(255,255,255,0.11)" stroke="rgba(255,255,255,0.28)" stroke-width="3"/>
+      <path d="M165 420 L165 230 Q250 135 335 230 L335 420 Z" fill="rgba(255,255,255,0.1)"/>
+    
+  <rect x="28" y="28" width="444" height="444" rx="28" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+  <text x="48" y="88" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="rgba(255,255,255,0.78)">ULTRA SOUND</text>
+  <text x="250" y="278" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="112" font-weight="800" fill="rgba(255,255,255,0.92)">BD</text>
+  <text x="48" y="425" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="24" font-weight="700" fill="rgba(255,255,255,0.94)">TURKISH HITS</text>
+  <text x="48" y="454" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="17" font-weight="500" fill="rgba(255,255,255,0.72)">120 BPM • ORIGINAL EDITION</text>
+</svg>

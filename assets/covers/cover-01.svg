@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d2ff"/>
+      <stop offset="55%" stop-color="#3a7bd5"/>
+      <stop offset="100%" stop-color="#141e30"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="500" height="500" fill="url(#bg)"/>
+  <rect width="500" height="500" fill="rgba(10,12,18,0.2)"/>
+  
+      <path d="M0 320 Q 125 250 250 320 T 500 320 L 500 500 L 0 500 Z" fill="rgba(255,255,255,0.08)"/>
+      <path d="M0 365 Q 125 305 250 365 T 500 365 L 500 500 L 0 500 Z" fill="rgba(255,255,255,0.12)"/>
+      <circle cx="370" cy="145" r="78" fill="url(#glow)" opacity="0.75"/>
+    
+  <rect x="28" y="28" width="444" height="444" rx="28" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+  <text x="48" y="88" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="rgba(255,255,255,0.78)">ULTRA SOUND</text>
+  <text x="250" y="278" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="112" font-weight="800" fill="rgba(255,255,255,0.92)">TM</text>
+  <text x="48" y="425" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="24" font-weight="700" fill="rgba(255,255,255,0.94)">UZBEK HITS</text>
+  <text x="48" y="454" font-family="system-ui,-apple-system,Segoe UI,sans-serif" font-size="17" font-weight="500" fill="rgba(255,255,255,0.72)">114 BPM • ORIGINAL EDITION</text>
+</svg>
