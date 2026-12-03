@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ULTRA MUSIC — Liquid Glass Music Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Dynamic Ambient Mesh Background -->
+  <div id="ambientBg" class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <!-- Left Sidebar (Desktop) -->
+    <aside class="glass-sidebar d-none d-lg-flex flex-column" aria-label="Primary Navigation">
+      <div class="brand-header d-flex align-items-center justify-content-between">
+        <button class="brand-btn d-flex align-items-center gap-2 border-0 bg-transparent p-0 text-start" data-nav="home">
+          <div class="brand-logo">
+            <i class="bi bi-soundwave"></i>
+          </div>
+          <div>
+            <span class="brand-title d-block">ULTRA MUSIC</span>
+            <span class="brand-sub d-block" data-i18n="brandSub">Liquid Glass Audio</span>
+          </div>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav mt-4">
+        <button class="nav-pill active" data-nav="home">
+          <i class="bi bi-house-door-fill"></i>
+          <span data-i18n="navHome">Bosh sahifa</span>
+        </button>
+        <button class="nav-pill" data-nav="explore">
+          <i class="bi bi-compass-fill"></i>
+          <span data-i18n="navExplore">Kashf etish</span>
+        </button>
+        <button class="nav-pill" data-nav="library">
+          <i class="bi bi-collection-play-fill"></i>
+          <span data-i18n="navLibrary">Kutubxona</span>
+        </button>
+        <button class="nav-pill" data-nav="playlists">
+          <i class="bi bi-music-note-list"></i>
+          <span data-i18n="navPlaylists">Playlistlar</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-actions mt-3">
+        <button class="btn-glass-accent w-100 d-flex align-items-center justify-content-center gap-2" id="openUploadBtnSidebar">
+          <i class="bi bi-cloud-arrow-up-fill"></i>
+          <span data-i18n="addMusic">Musiqa qo‘shish</span>
+        </button>
+      </div>
+
+      <div class="sidebar-playlists-head d-flex align-items-center justify-content-between mt-4 mb-2">
+        <span class="text-uppercase small fw-semibold muted-label" data-i18n="yourPlaylists">Playlistlaringiz</span>
+        <button class="icon-btn-sm" id="quickCreatePlaylistBtn" title="New Playlist" aria-label="New Playlist">
+          <i class="bi bi-plus-lg"></i>
+        </button>
+      </div>
+      <div id="sidebarPlaylistList" class="sidebar-playlists flex-grow-1 overflow-auto"></div>
+
+      <div class="sidebar-footer-card mt-3">
+        <div class="d-flex align-items-center gap-2">
+          <span class="status-dot"></span>
+          <span class="small fw-semibold" data-i18n="engineReady">HTML5 + IndexedDB</span>
+        </div>
+        <p class="mb-0 mt-1 xsmall muted-text" data-i18n="catalogNotice">34 ta mualliflik huquqidan xoli + shaxsiy MP3</p>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrapper d-flex flex-column">
+      <!-- Top Glass Header -->
+      <header class="glass-topbar d-flex align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-2 d-lg-none">
+          <div class="brand-logo brand-logo-sm">
+            <i class="bi bi-soundwave"></i>
+          </div>
+          <span class="brand-title-sm fw-bold">ULTRA</span>
+        </div>
+
+        <div class="search-box flex-grow-1">
+          <i class="bi bi-search search-icon"></i>
+          <input
+            type="search"
+            id="globalSearchInput"
+            class="search-input"
+            placeholder="Qo‘shiq, ijrochi yoki janr qidirish... ( / )"
+            data-i18n-placeholder="searchPlaceholder"
+            autocomplete="off"
+          />
+          <button class="search-clear d-none" id="clearSearchBtn" aria-label="Clear search">
+            <i class="bi bi-x-lg"></i>
+          </button>
+        </div>
+
+        <div class="topbar-controls d-flex align-items-center gap-2">
+          <button class="icon-pill d-lg-none" id="openUploadBtnTop" title="Add Music" aria-label="Add Music">
+            <i class="bi bi-plus-circle-fill"></i>
+          </button>
+
+          <div class="dropdown">
+            <button class="icon-pill dropdown-toggle no-caret" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Language" aria-label="Language">
+              <i class="bi bi-translate"></i>
+              <span id="currentLangBadge" class="d-none d-sm-inline ms-1 small fw-semibold">UZ</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end glass-dropdown">
+              <li><button class="dropdown-item lang-option" data-lang="uz">🇺🇿 O‘zbekcha</button></li>
+              <li><button class="dropdown-item lang-option" data-lang="en">🇺🇸 English</button></li>
+              <li><button class="dropdown-item lang-option" data-lang="ru">🇷🇺 Русский</button></li>
+            </ul>
+          </div>
+
+          <button class="icon-pill" id="themeToggleBtn" title="Light / Dark Mode" aria-label="Toggle Theme">
+            <i class="bi bi-sun-fill" id="themeIcon"></i>
+          </button>
+
+          <button class="icon-pill d-none d-sm-inline-flex" id="eqOpenBtnTop" title="Equalizer" aria-label="Open Equalizer">
+            <i class="bi bi-sliders2"></i>
+          </button>
+
+          <button class="icon-pill position-relative" id="queueOpenBtnTop" title="Queue" aria-label="Open Queue">
+            <i class="bi bi-list-ul"></i>
+            <span id="queueCountBadge" class="queue-badge d-none">0</span>
+          </button>
+
+          <button class="icon-pill d-none d-md-inline-flex" id="shortcutsOpenBtn" title="Keyboard Shortcuts (?)" aria-label="Keyboard Shortcuts">
+            <i class="bi bi-keyboard"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Viewport -->
+      <main id="mainContent" class="main-content">
+        <!-- HOME VIEW -->
+        <section id="view-home" class="app-view active">
+          <!-- Hero Welcome -->
+          <div class="hero-glass mb-4" id="heroSection">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-7">
+                <span class="hero-kicker">
+                  <i class="bi bi-stars me-1"></i>
+                  <span id="heroGreeting">Xayrli kun</span>
+                </span>
+                <h1 class="hero-title mt-2 mb-2" data-i18n="heroTitle">Har bir ohangda Liquid Glass nafisligi</h1>
+                <p class="hero-desc mb-3" data-i18n="heroSubtitle">
+                  34+ litsenziyasiz original treklar va shaxsiy MP3 kutubxonangiz — jonli vizualizator, ekvalayzer va aqlli navbat bilan.
+                </p>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <button class="btn-glass-accent" id="heroPlayMixBtn">
+                    <i class="bi bi-play-fill me-1"></i>
+                    <span data-i18n="playFeatured">Trendni boshlash</span>
+                  </button>
+                  <button class="btn-glass-secondary" id="heroShuffleAllBtn">
+                    <i class="bi bi-shuffle me-1"></i>
+                    <span data-i18n="shuffleAll">Aralash tinglash</span>
+                  </button>
+                  <button class="btn-glass-secondary" id="heroUploadBtn">
+                    <i class="bi bi-upload me-1"></i>
+                    <span data-i18n="uploadTrack">MP3 yuklash</span>
+                  </button>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="hero-featured-card" id="heroFeaturedCard">
+                  <div class="d-flex align-items-center gap-3">
+                    <img id="heroFeaturedCover" src="assets/covers/cover-01.svg" alt="Featured Cover" class="hero-cover" />
+                    <div class="min-w-0 flex-grow-1">
+                      <span class="badge-glass mb-1 d-inline-block" data-i18n="featuredNow">Tanlangan trek</span>
+                      <h5 id="heroFeaturedTitle" class="mb-0 text-truncate fw-bold">Tashkent Midnight</h5>
+                      <p id="heroFeaturedArtist" class="mb-2 small muted-text text-truncate">Sardor Wave</p>
+                      <div class="d-flex align-items-center gap-2">
+                        <button class="btn-circle-play" id="heroFeaturedPlayBtn" aria-label="Play featured">
+                          <i class="bi bi-play-fill"></i>
+                        </button>
+                        <span class="xsmall muted-text" id="heroFeaturedMeta">Uzbek Hits • 114 BPM</span>
+                      </div>
+                    </div>
+                  </div>
+                  <canvas id="heroWaveCanvas" class="hero-wave-canvas mt-3" height="44"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trending Music Section (Popular / Trending / New / Most Played) -->
+          <div class="section-block mb-4">
+            <div class="section-header d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <div>
+                <h2 class="section-title mb-0" data-i18n="trendingSection">Trend musiqalar</h2>
+                <span class="demo-badge mt-1 d-inline-flex align-items-center gap-1">
+                  <i class="bi bi-info-circle"></i>
+                  <span data-i18n="demoMetricsNote">Demo reyting ko‘rsatkichlari + sizning real tinglashlaringiz</span>
+                </span>
+              </div>
+              <div class="segmented-tabs" id="homeTrendingTabs" role="tablist">
+                <button class="seg-tab active" data-trend-tab="popular" data-i18n="tabPopular">Popular</button>
+                <button class="seg-tab" data-trend-tab="trending" data-i18n="tabTrending">Trending</button>
+                <button class="seg-tab" data-trend-tab="new" data-i18n="tabNew">New</button>
+                <button class="seg-tab" data-trend-tab="mostPlayed" data-i18n="tabMostPlayed">Most Played</button>
+              </div>
+            </div>
+            <div id="homeTrendingGrid" class="cards-grid"></div>
+          </div>
+
+          <!-- Recently Played -->
+          <div class="section-block mb-4" id="homeRecentSection">
+            <div class="section-header d-flex align-items-center justify-content-between mb-3">
+              <h2 class="section-title mb-0" data-i18n="recentlyPlayed">Yaqinda tinglanganlar</h2>
+              <button class="btn-link-glass small" id="viewAllRecentBtn" data-i18n="seeAll">Barchasi</button>
+            </div>
+            <div id="homeRecentGrid" class="cards-grid"></div>
+          </div>
+
+          <!-- Recommended Music -->
+          <div class="section-block mb-4">
+            <div class="section-header d-flex align-items-center justify-content-between mb-3">
+              <h2 class="section-title mb-0" data-i18n="recommendedMusic">Sizga tavsiya etiladi</h2>
+              <button class="btn-link-glass small" id="refreshRecommendBtn">
+                <i class="bi bi-arrow-clockwise me-1"></i>
+                <span data-i18n="refresh">Yangilash</span>
+              </button>
+            </div>
+            <div id="homeRecommendedGrid" class="cards-grid"></div>
+          </div>
+
+          <!-- Popular Artists -->
+          <div class="section-block mb-4">
+            <div class="section-header d-flex align-items-center justify-content-between mb-3">
+              <h2 class="section-title mb-0" data-i18n="popularArtists">Mashhur ijrochilar</h2>
+              <button class="btn-link-glass small" data-nav="explore" data-i18n="exploreArtists">Kashf etish</button>
+            </div>
+            <div id="homeArtistsGrid" class="artists-grid"></div>
+          </div>
+
+          <!-- New Releases -->
+          <div class="section-block mb-4">
+            <div class="section-header d-flex align-items-center justify-content-between mb-3">
+              <h2 class="section-title mb-0" data-i18n="newReleases">Yangi relizlar</h2>
+              <button class="btn-link-glass small" id="viewAllNewBtn" data-i18n="seeAll">Barchasi</button>
+            </div>
+            <div id="homeNewReleasesGrid" class="cards-grid"></div>
+          </div>
+        </section>
+
+        <!-- EXPLORE VIEW -->
+        <section id="view-explore" class="app-view">
+          <div class="section-header d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+            <div>
+              <h2 class="section-title mb-1" data-i18n="exploreTitle">Kashf etish va Janrlar</h2>
+              <p class="small muted-text mb-0" data-i18n="exploreSub">15 ta yo‘nalish bo‘yicha qidirish, saralash va filtr</p>
+            </div>
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+              <select id="exploreSortSelect" class="glass-select" aria-label="Sort tracks">
+                <option value="featured" data-i18n="sortFeatured">Saralash: Tavsiya</option>
+                <option value="mostPlayed" data-i18n="sortMostPlayed">Eng ko‘p tinglangan</option>
+                <option value="newest" data-i18n="sortNewest">Eng yangi</option>
+                <option value="titleAsc" data-i18n="sortTitle">Nomi (A-Z)</option>
+                <option value="artistAsc" data-i18n="sortArtist">Ijrochi (A-Z)</option>
+                <option value="durationDesc" data-i18n="sortDuration">Davomiyligi</option>
+              </select>
+              <div class="btn-group glass-btn-group" role="group" aria-label="View mode">
+                <button class="btn btn-sm active" id="exploreModeGrid" title="Grid view"><i class="bi bi-grid-fill"></i></button>
+                <button class="btn btn-sm" id="exploreModeList" title="List view"><i class="bi bi-list-task"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Artist Filter Banner -->
+          <div id="artistFilterBanner" class="glass-banner d-none mb-3 d-flex align-items-center justify-content-between gap-2">
+            <div class="d-flex align-items-center gap-2">
+              <i class="bi bi-person-badge-fill fs-5 text-accent"></i>
+              <span><strong id="artistFilterName"></strong> <span class="muted-text small" data-i18n="artistTracksLabel">ijrochisining musiqalari</span></span>
+            </div>
+            <button class="btn-glass-secondary btn-sm" id="clearArtistFilterBtn">
+              <i class="bi bi-x-lg me-1"></i><span data-i18n="clearFilter">Tozalash</span>
+            </button>
+          </div>
+
+          <!-- Genre Filter Pills -->
+          <div id="genreChipsContainer" class="genre-chips mb-4"></div>
+
+          <!-- Explore Trending Spotlight -->
+          <div class="section-block mb-4">
+            <div class="section-header d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+              <h4 class="mb-0 fw-bold" data-i18n="trendingSpotlight">Trendlar vitrinasi</h4>
+              <div class="segmented-tabs" id="exploreTrendingTabs">
+                <button class="seg-tab active" data-trend-tab="trending" data-i18n="tabTrending">Trending</button>
+                <button class="seg-tab" data-trend-tab="popular" data-i18n="tabPopular">Popular</button>
+                <button class="seg-tab" data-trend-tab="new" data-i18n="tabNew">New</button>
+                <button class="seg-tab" data-trend-tab="mostPlayed" data-i18n="tabMostPlayed">Most Played</button>
+              </div>
+            </div>
+            <div id="exploreTrendingRow" class="cards-grid"></div>
+          </div>
+
+          <!-- Popular Artists Row in Explore -->
+          <div class="section-block mb-4">
+            <h4 class="mb-3 fw-bold" data-i18n="popularArtists">Mashhur ijrochilar</h4>
+            <div id="exploreArtistsGrid" class="artists-grid"></div>
+          </div>
+
+          <!-- All Filtered Results -->
+          <div class="section-block">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <h4 class="mb-0 fw-bold">
+                <span data-i18n="catalogResults">Musiqa katalogi</span>
+                <span class="badge-glass ms-2" id="exploreCountBadge">0</span>
+              </h4>
+              <button class="btn-glass-secondary btn-sm" id="playFilteredBtn">
+                <i class="bi bi-play-fill me-1"></i><span data-i18n="playAll">Hammasini ijro etish</span>
+              </button>
+            </div>
+            <div id="exploreResultsContainer"></div>
+          </div>
+        </section>
+
+        <!-- LIBRARY VIEW -->
+        <section id="view-library" class="app-view">
+          <div class="section-header d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+            <div>
+              <h2 class="section-title mb-1" data-i18n="libraryTitle">Mening kutubxonam</h2>
+              <p class="small muted-text mb-0" data-i18n="librarySub">Sevimlilar, yuklangan MP3lar, yaqinda tinglanganlar va playlistlar</p>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <button class="btn-glass-accent btn-sm" id="libraryUploadBtn">
+                <i class="bi bi-plus-lg me-1"></i><span data-i18n="addMusic">Musiqa qo‘shish</span>
+              </button>
+              <button class="btn-glass-secondary btn-sm" id="libraryPlayAllBtn">
+                <i class="bi bi-play-fill me-1"></i><span data-i18n="playAll">Hammasini ijro etish</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="segmented-tabs mb-4" id="libraryTabs">
+            <button class="seg-tab active" data-lib-tab="all" data-i18n="libAllSongs">Barcha qo‘shiqlar</button>
+            <button class="seg-tab" data-lib-tab="favorites" data-i18n="libFavorites">Sevimlilar</button>
+            <button class="seg-tab" data-lib-tab="recent" data-i18n="libRecent">Yaqinda tinglangan</button>
+            <button class="seg-tab" data-lib-tab="mostPlayed" data-i18n="tabMostPlayed">Eng ko‘p tinglangan</button>
+            <button class="seg-tab" data-lib-tab="uploaded" data-i18n="libUploaded">Yuklanganlar</button>
+            <button class="seg-tab" data-lib-tab="playlists" data-i18n="navPlaylists">Playlistlar</button>
+          </div>
+
+          <div id="libraryContent"></div>
+        </section>
+
+        <!-- PLAYLISTS VIEW -->
+        <section id="view-playlists" class="app-view">
+          <div class="section-header d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+            <div>
+              <h2 class="section-title mb-1" data-i18n="playlistsTitle">Playlistlar</h2>
+              <p class="small muted-text mb-0" data-i18n="playlistsSub">O‘z kolleksiyalaringizni yarating, tahrirlang va boshqaring</p>
+            </div>
+            <button class="btn-glass-accent" id="createPlaylistBtn">
+              <i class="bi bi-plus-circle-fill me-1"></i><span data-i18n="newPlaylist">Yangi playlist</span>
+            </button>
+          </div>
+
+          <div id="playlistsGridContainer" class="playlists-grid mb-4"></div>
+          <div id="playlistDetailContainer" class="d-none"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Persistent Bottom Glass Music Player -->
+  <footer id="playerBar" class="glass-player" role="region" aria-label="Music Player Controls">
+    <!-- Mobile Tap-to-Expand Overlay Trigger -->
+    <div class="player-inner">
+      <!-- Track Info -->
+      <div class="player-track d-flex align-items-center gap-3 min-w-0">
+        <div class="player-cover-wrap" id="playerCoverTrigger" title="Fullscreen Player">
+          <img id="playerCover" src="assets/covers/cover-01.svg" alt="Album Cover" class="player-cover" />
+          <div class="player-eq-overlay" id="playerEqBadge" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="min-w-0 flex-grow-1" id="playerInfoTrigger">
+          <div id="playerTitle" class="player-title text-truncate">Tashkent Midnight</div>
+          <div id="playerArtist" class="player-artist text-truncate">Sardor Wave</div>
+        </div>
+        <button class="icon-btn player-like-btn" id="playerLikeBtn" title="Favorite (L)" aria-label="Toggle Favorite">
+          <i class="bi bi-heart"></i>
+        </button>
+        <button class="icon-btn d-none d-md-inline-flex" id="playerAddPlaylistBtn" title="Add to Playlist" aria-label="Add to Playlist">
+          <i class="bi bi-plus-square"></i>
+        </button>
+      </div>
+
+      <!-- Center Controls + Progress -->
+      <div class="player-center">
+        <div class="player-buttons d-flex align-items-center justify-content-center gap-2 gap-md-3">
+          <button class="icon-btn d-none d-sm-inline-flex" id="shuffleBtn" title="Shuffle (S)" aria-label="Shuffle">
+            <i class="bi bi-shuffle"></i>
+          </button>
+          <button class="icon-btn" id="prevBtn" title="Previous (P)" aria-label="Previous Song">
+            <i class="bi bi-skip-start-fill fs-5"></i>
+          </button>
+          <button class="play-main-btn" id="playPauseBtn" title="Play / Pause (Space)" aria-label="Play or Pause">
+            <i class="bi bi-play-fill fs-4" id="playPauseIcon"></i>
+          </button>
+          <button class="icon-btn" id="nextBtn" title="Next (N)" aria-label="Next Song">
+            <i class="bi bi-skip-end-fill fs-5"></i>
+          </button>
+          <button class="icon-btn d-none d-sm-inline-flex position-relative" id="repeatBtn" title="Repeat (R)" aria-label="Repeat Mode">
+            <i class="bi bi-repeat"></i>
+            <span class="repeat-one-badge d-none" id="repeatOneBadge">1</span>
+          </button>
+        </div>
+
+        <div class="player-progress d-none d-md-flex align-items-center gap-2 w-100">
+          <span id="currentTime" class="time-label">0:00</span>
+          <div class="range-wrap flex-grow-1">
+            <input type="range" id="seekBar" class="glass-range" min="0" max="100" step="0.1" value="0" aria-label="Seek music" />
+          </div>
+          <span id="totalTime" class="time-label">0:00</span>
+        </div>
+      </div>
+
+      <!-- Right Extra Controls -->
+      <div class="player-right d-none d-md-flex align-items-center justify-content-end gap-2">
+        <canvas id="miniVisualizer" width="68" height="24" class="mini-visualizer d-none d-xl-block" aria-hidden="true"></canvas>
+        <button class="icon-btn" id="eqToggleBtn" title="Equalizer" aria-label="Equalizer">
+          <i class="bi bi-sliders"></i>
+        </button>
+        <button class="icon-btn" id="queueToggleBtn" title="Music Queue" aria-label="Music Queue">
+          <i class="bi bi-music-note-list"></i>
+        </button>
+        <button class="icon-btn" id="muteBtn" title="Mute / Unmute (M)" aria-label="Mute or Unmute">
+          <i class="bi bi-volume-up-fill" id="volumeIcon"></i>
+        </button>
+        <div class="volume-wrap">
+          <input type="range" id="volumeBar" class="glass-range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume control" />
+        </div>
+        <button class="icon-btn" id="fullscreenBtn" title="Fullscreen Player (F)" aria-label="Open Fullscreen Player">
+          <i class="bi bi-arrows-angle-expand"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Fullscreen Expand Button -->
+      <button class="icon-btn d-md-none ms-1" id="mobileExpandBtn" aria-label="Open Fullscreen Player">
+        <i class="bi bi-chevron-up"></i>
+      </button>
+    </div>
+    <!-- Thin Mobile Progress Bar at top edge of mini player -->
+    <div class="mobile-progress-track d-md-none">
+      <div class="mobile-progress-fill" id="mobileProgressFill"></div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-bottom-nav d-lg-none" aria-label="Mobile Navigation">
+    <button class="mob-nav-btn active" data-nav="home">
+      <i class="bi bi-house-door-fill"></i>
+      <span data-i18n="navHome">Bosh sahifa</span>
+    </button>
+    <button class="mob-nav-btn" data-nav="explore">
+      <i class="bi bi-compass-fill"></i>
+      <span data-i18n="navExplore">Kashf</span>
+    </button>
+    <button class="mob-nav-btn" data-nav="library">
+      <i class="bi bi-collection-play-fill"></i>
+      <span data-i18n="navLibrary">Kutubxona</span>
+    </button>
+    <button class="mob-nav-btn" data-nav="playlists">
+      <i class="bi bi-music-note-list"></i>
+      <span data-i18n="navPlaylists">Playlist</span>
+    </button>
+  </nav>
+
+  <!-- Fullscreen Liquid Glass Player -->
+  <div id="fullscreenPlayer" class="fullscreen-player" aria-hidden="true">
+    <div class="fs-backdrop" id="fsBackdrop"></div>
+    <div class="fs-container container-fluid h-100 d-flex flex-column justify-content-between">
+      <div class="fs-header d-flex align-items-center justify-content-between">
+        <button class="icon-pill" id="fsCloseBtn" aria-label="Close Fullscreen">
+          <i class="bi bi-chevron-down"></i>
+        </button>
+        <div class="text-center">
+          <span class="xsmall text-uppercase tracking-wide muted-text d-block" data-i18n="nowPlaying">Hozir ijro etilmoqda</span>
+          <span class="small fw-semibold" id="fsContextLabel">Ultra Music Catalog</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button class="icon-pill" id="fsEqBtn" title="Equalizer"><i class="bi bi-sliders"></i></button>
+          <button class="icon-pill" id="fsLikeBtn" title="Favorite"><i class="bi bi-heart"></i></button>
+        </div>
+      </div>
+
+      <div class="fs-body row align-items-center g-4 my-auto py-3">
+        <div class="col-lg-6 d-flex flex-column align-items-center text-center">
+          <div class="fs-cover-wrap mb-3">
+            <img id="fsCover" src="assets/covers/cover-01.svg" alt="Fullscreen Cover" class="fs-cover" />
+          </div>
+          <h2 id="fsTitle" class="fs-title mb-1">Tashkent Midnight</h2>
+          <p id="fsArtist" class="fs-artist mb-2">Sardor Wave</p>
+          <div class="d-flex flex-wrap justify-content-center gap-2 mb-3" id="fsTags"></div>
+          <canvas id="fsVisualizerCanvas" class="fs-visualizer" width="520" height="84"></canvas>
+        </div>
+
+        <div class="col-lg-6 d-none d-lg-block">
+          <div class="fs-queue-panel glass-panel">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <h5 class="mb-0 fw-bold" data-i18n="upNext">Navbatdagi qo‘shiqlar</h5>
+              <button class="btn-glass-secondary btn-sm" id="fsClearQueueBtn" data-i18n="clearQueue">Tozalash</button>
+            </div>
+            <div id="fsQueueList" class="fs-queue-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fs-footer mx-auto w-100">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <span id="fsCurrentTime" class="time-label">0:00</span>
+          <input type="range" id="fsSeekBar" class="glass-range flex-grow-1" min="0" max="100" step="0.1" value="0" aria-label="Seek music fullscreen" />
+          <span id="fsTotalTime" class="time-label">0:00</span>
+        </div>
+
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+          <div class="d-flex align-items-center gap-2">
+            <button class="icon-btn" id="fsAddPlaylistBtn" title="Add to Playlist"><i class="bi bi-plus-square fs-5"></i></button>
+          </div>
+          <div class="d-flex align-items-center gap-3 gap-md-4">
+            <button class="icon-btn fs-ctrl-sm" id="fsShuffleBtn"><i class="bi bi-shuffle fs-5"></i></button>
+            <button class="icon-btn" id="fsPrevBtn"><i class="bi bi-skip-start-fill fs-2"></i></button>
+            <button class="play-main-btn play-fs-btn" id="fsPlayPauseBtn">
+              <i class="bi bi-play-fill fs-2" id="fsPlayPauseIcon"></i>
+            </button>
+            <button class="icon-btn" id="fsNextBtn"><i class="bi bi-skip-end-fill fs-2"></i></button>
+            <button class="icon-btn fs-ctrl-sm position-relative" id="fsRepeatBtn">
+              <i class="bi bi-repeat fs-5"></i>
+              <span class="repeat-one-badge d-none" id="fsRepeatOneBadge">1</span>
+            </button>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button class="icon-btn" id="fsMuteBtn"><i class="bi bi-volume-up-fill fs-5" id="fsVolumeIcon"></i></button>
+            <input type="range" id="fsVolumeBar" class="glass-range fs-vol-range" min="0" max="1" step="0.01" value="0.8" aria-label="Fullscreen Volume" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Queue Slide-Over Drawer -->
+  <aside id="queueDrawer" class="queue-drawer glass-panel" aria-hidden="true">
+    <div class="d-flex align-items-center justify-content-between pb-3 border-bottom border-glass">
+      <h5 class="mb-0 fw-bold"><i class="bi bi-music-note-list me-2"></i><span data-i18n="queueTitle">Ijro navbati</span></h5>
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn-glass-secondary btn-sm" id="clearQueueBtn" data-i18n="clearQueue">Tozalash</button>
+        <button class="icon-btn-sm" id="closeQueueBtn" aria-label="Close Queue"><i class="bi bi-x-lg"></i></button>
+      </div>
+    </div>
+    <div class="mt-3">
+      <div class="xsmall text-uppercase fw-semibold muted-label mb-2" data-i18n="nowPlaying">Hozir ijro etilmoqda</div>
+      <div id="queueNowPlaying" class="mb-3"></div>
+      <div class="xsmall text-uppercase fw-semibold muted-label mb-2" data-i18n="upNext">Keyingi qo‘shiqlar</div>
+      <div id="queueList" class="queue-list"></div>
+    </div>
+  </aside>
+
+  <!-- Upload / Add Music Modal -->
+  <div class="modal fade" id="uploadModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content glass-modal">
+        <div class="modal-header border-glass">
+          <h5 class="modal-title fw-bold"><i class="bi bi-cloud-arrow-up-fill me-2 text-accent"></i><span data-i18n="uploadModalTitle">Yangi musiqa qo‘shish</span></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="uploadTrackForm">
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-4 text-center">
+                <div class="upload-cover-preview mb-2">
+                  <img id="uploadCoverPreview" src="assets/covers/cover-05.svg" alt="Cover Preview" class="img-fluid rounded-4" />
+                </div>
+                <label class="btn-glass-secondary btn-sm w-100 cursor-pointer">
+                  <i class="bi bi-image me-1"></i><span data-i18n="chooseCover">Muqova rasmi</span>
+                  <input type="file" id="uploadCoverInput" accept="image/*" class="d-none" />
+                </label>
+              </div>
+              <div class="col-md-8">
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold" data-i18n="audioFileLabel">Audio fayl (MP3, WAV, OGG, M4A) *</label>
+                  <input type="file" id="uploadAudioInput" class="form-control glass-input" accept="audio/*" required />
+                  <div class="form-text xsmall muted-text" data-i18n="indexedDbNote">Fayl brauzeringizdagi IndexedDB xotirasida xavfsiz saqlanadi.</div>
+                </div>
+                <div class="row g-2 mb-3">
+                  <div class="col-sm-6">
+                    <label class="form-label small fw-semibold" data-i18n="songTitleLabel">Qo‘shiq nomi *</label>
+                    <input type="text" id="uploadTitleInput" class="form-control glass-input" required placeholder="Masalan: Night Drive" />
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label small fw-semibold" data-i18n="artistNameLabel">Ijrochi nomi *</label>
+                    <input type="text" id="uploadArtistInput" class="form-control glass-input" required placeholder="Masalan: Azamat" />
+                  </div>
+                </div>
+                <div class="row g-2">
+                  <div class="col-sm-6">
+                    <label class="form-label small fw-semibold" data-i18n="genreLabel">Janr *</label>
+                    <select id="uploadGenreSelect" class="form-select glass-input"></select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label small fw-semibold" data-i18n="addToPlaylistOptional">Playlistga qo‘shish (ixtiyoriy)</label>
+                    <select id="uploadPlaylistSelect" class="form-select glass-input">
+                      <option value="">—</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-glass">
+            <button type="button" class="btn-glass-secondary" data-bs-dismiss="modal" data-i18n="cancel">Bekor qilish</button>
+            <button type="submit" class="btn-glass-accent" id="saveUploadedTrackBtn">
+              <i class="bi bi-check2-circle me-1"></i><span data-i18n="saveTrack">Saqlash va qo‘shish</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create / Rename Playlist Modal -->
+  <div class="modal fade" id="playlistModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-modal">
+        <div class="modal-header border-glass">
+          <h5 class="modal-title fw-bold" id="playlistModalTitle">Yangi playlist</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="playlistForm">
+          <div class="modal-body">
+            <input type="hidden" id="playlistEditId" />
+            <div class="mb-3">
+              <label class="form-label small fw-semibold" data-i18n="playlistNameLabel">Playlist nomi *</label>
+              <input type="text" id="playlistNameInput" class="form-control glass-input" required maxlength="48" placeholder="Masalan: Kechki Vibe" />
+            </div>
+            <div>
+              <label class="form-label small fw-semibold" data-i18n="playlistDescLabel">Tavsif (ixtiyoriy)</label>
+              <input type="text" id="playlistDescInput" class="form-control glass-input" maxlength="90" placeholder="Mashq, dam olish yoki sayohat uchun" />
+            </div>
+          </div>
+          <div class="modal-footer border-glass">
+            <button type="button" class="btn-glass-secondary" data-bs-dismiss="modal" data-i18n="cancel">Bekor qilish</button>
+            <button type="submit" class="btn-glass-accent" data-i18n="save">Saqlash</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Track to Playlist / Add Songs to Active Playlist Modal -->
+  <div class="modal fade" id="playlistPickerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content glass-modal">
+        <div class="modal-header border-glass">
+          <h5 class="modal-title fw-bold" id="playlistPickerTitle">Playlistga qo‘shish</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="playlistPickerBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-Band Equalizer Modal -->
+  <div class="modal fade" id="eqModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-modal">
+        <div class="modal-header border-glass">
+          <h5 class="modal-title fw-bold"><i class="bi bi-sliders2 me-2 text-accent"></i><span data-i18n="equalizerTitle">5-Band Audio Ekvalayzer</span></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="d-flex flex-wrap gap-2 mb-4" id="eqPresetBtns">
+            <button class="seg-tab active" data-eq-preset="flat">Flat</button>
+            <button class="seg-tab" data-eq-preset="bass">Bass Boost</button>
+            <button class="seg-tab" data-eq-preset="electronic">Electronic</button>
+            <button class="seg-tab" data-eq-preset="vocal">Vocal</button>
+            <button class="seg-tab" data-eq-preset="lofi">Lo-Fi Warm</button>
+          </div>
+          <div class="eq-sliders-grid" id="eqSlidersContainer"></div>
+          <p class="xsmall muted-text mt-3 mb-0" data-i18n="eqNote">Real Web Audio API BiquadFilterNode orqali jonli ovozni sozlaydi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div class="modal fade" id="shortcutsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-modal">
+        <div class="modal-header border-glass">
+          <h5 class="modal-title fw-bold"><i class="bi bi-keyboard me-2 text-accent"></i><span data-i18n="shortcutsTitle">Klaviatura yorliqlari</span></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="shortcuts-list">
+            <div class="shortcut-row"><span data-i18n="scPlayPause">Ijro / Pauza</span><kbd>Space</kbd></div>
+            <div class="shortcut-row"><span data-i18n="scNext">Keyingi qo‘shiq</span><kbd>N / Shift+→</kbd></div>
+            <div class="shortcut-row"><span data-i18n="scPrev">Oldingi qo‘shiq</span><kbd>P / Shift+←</kbd></div>
+            <div class="shortcut-row"><span data-i18n="scSeek">Oldinga / Orqaga 5s</span><kbd>→ / ←</kbd></div>
+            <div class="shortcut-row"><span data-i18n="scVolume">Ovoz balandligi</span><kbd>↑ / ↓</kbd></div>
+            <div class="shortcut-row"><span data-i18n="scMute">Ovozni o‘chirish</span><kbd>M</kbd></div>
+            <div class="shortcut-row"><span data-i18n="scShuffle">Aralash (Shuffle)</span><kbd>S</kbd></div>
+            <div class="shortcut-row"><span data-i18n="scRepeat">Takrorlash (Repeat)</span><kbd>R</kbd></div>
+            <div class="shortcut-row"><span data-i18n="scLike">Sevimlilarga qo‘shish</span><kbd>L</kbd></div>
+            <div class="shortcut-row"><span data-i18n="scFullscreen">To‘liq ekran pleyer</span><kbd>F</kbd></div>
+            <div class="shortcut-row"><span data-i18n="scSearch">Qidiruvga o‘tish</span><kbd>/</kbd></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container position-fixed top-0 end-0 p-3"></div>
+
+  <!-- Hidden HTML5 Audio Element -->
+  <audio id="audioElement" preload="metadata"></audio>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/catalog.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
